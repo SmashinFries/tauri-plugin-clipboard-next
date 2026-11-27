@@ -18,7 +18,7 @@ links = "tauri-plugin-clipboard-next"
 tauri = { version = "2.9.5" }
 serde = "1.0"
 thiserror = "2"
-clipboard-rs = "0.3.1"
+clipboard-rs = { version = "0.3.4", features = ["wayland"] }
 parking_lot = "0.12.5"
 
 [build-dependencies]
