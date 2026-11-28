@@ -34,6 +34,7 @@
     "LICENSE"
   ],
   "scripts": {
+    "prepare": "rollup -c",
     "build": "rollup -c",
     "prepublishOnly": "pnpm build",
     "pretest": "pnpm build",
