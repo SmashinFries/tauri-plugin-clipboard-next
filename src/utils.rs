@@ -65,3 +65,11 @@ pub fn get_file_size<P: AsRef<Path>>(path: P) -> crate::Result<u64> {
     let metadata = std::fs::metadata(path).map_err(|err| err.to_string())?;
     Ok(metadata.len())
 }
+
+/// Get file mime
+pub fn get_file_mime<P: AsRef<Path>>(path: P) -> crate::Result<String> {
+    let kind = infer::get_from_path(path).map_err(|err| err.to_string())?;
+    Ok(kind
+        .map(|t| t.mime_type().to_string())
+        .unwrap_or_else(|| "unknown".to_string()))
+}

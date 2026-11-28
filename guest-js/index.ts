@@ -64,6 +64,11 @@ export interface FileItem {
    * @descEN The size of the file in bytes
    */
   size: number;
+  /**
+   * @descCN 文件的 MIME 类型
+   * @descEN The mime type of the file. 
+   */
+  mime: string | "unknown";
 }
 
 export interface ReadFiles {

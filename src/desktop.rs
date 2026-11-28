@@ -230,9 +230,11 @@ impl<R: Runtime> ClipboardNext<R> {
             .iter()
             .map(|path| {
                 let size = utils::get_file_size(path).unwrap_or(0);
+                let mime = utils::get_file_mime(path).unwrap_or("unknown".to_owned());
                 FileItem {
                     path: path.clone(),
                     size,
+                    mime
                 }
             })
             .collect();

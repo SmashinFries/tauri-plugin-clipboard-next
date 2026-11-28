@@ -15,6 +15,7 @@ pub struct ReadImage {
 pub struct FileItem {
     pub path: String,
     pub size: u64,
+    pub mime: String
 }
 
 #[derive(Debug, Serialize, Deserialize)]

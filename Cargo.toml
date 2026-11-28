@@ -20,6 +20,7 @@ serde = "1.0"
 thiserror = "2"
 clipboard-rs = { version = "0.3.4", features = ["wayland"] }
 parking_lot = "0.12.5"
+infer = "0.22"
 
 [build-dependencies]
 tauri-plugin = { version = "2.5.2", features = ["build"] }
