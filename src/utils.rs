@@ -68,7 +68,15 @@ pub fn get_file_size<P: AsRef<Path>>(path: P) -> crate::Result<u64> {
 
 /// Get file mime
 pub fn get_file_mime<P: AsRef<Path>>(path: P) -> crate::Result<String> {
-    let kind = infer::get_from_path(path).map_err(|err| err.to_string())?;
+    let raw = path.as_ref();
+    let cleaned = raw
+        .to_str()
+        .and_then(|s| s.strip_prefix("file://"))
+        .map(PathBuf::from);
+
+    let target = cleaned.as_deref().unwrap_or(raw);
+    let kind = infer::get_from_path(target).map_err(|err| err.to_string())?;
+
     Ok(kind
         .map(|t| t.mime_type().to_string())
         .unwrap_or_else(|| "unknown".to_string()))
