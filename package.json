@@ -34,7 +34,6 @@
     "LICENSE"
   ],
   "scripts": {
-    "prepare": "bun run build",
     "build": "rollup -c",
     "prepublishOnly": "bun run build",
     "pretest": "bun run build",
